@@ -88,8 +88,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.PATCH, "/api/orders/**").hasAnyRole("ADMIN", "OPERADOR")
                 .requestMatchers(HttpMethod.GET, "/api/orders/**").hasAnyRole("ADMIN", "OPERADOR")
 
-                // Administración de RabbitMQ (proxy hacia ms-pedidos360-rabbit-admin): solo ADMIN autenticado
+                // Administración de RabbitMQ y Apache Kafka: solo ADMIN autenticado
                 .requestMatchers("/api/rabbit-admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/kafka-admin/**").hasRole("ADMIN")
 
                 // Cualquier otra petición requiere estar autenticado
                 .anyRequest().authenticated()

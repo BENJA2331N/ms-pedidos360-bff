@@ -5,6 +5,7 @@ server:
 
 clients:
   rabbit-admin-url: ${RABBIT_ADMIN_URL:http://localhost:8083}
+  kafka-admin-url: ${KAFKA_ADMIN_URL:http://localhost:8084}
 
 # Orígenes permitidos por CORS (separados por coma). En producción: dominio del front desplegado.
 cors:
